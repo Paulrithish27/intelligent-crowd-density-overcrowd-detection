@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crowd Density Monitor — Analytics</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="logo-badge">PR</div>
+    <div>
+      <div class="header-title">Crowd Density Monitor</div>
+      <div class="header-subtitle">Paul Rithish</div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <a class="nav-tab" href="index.html">Live Monitor</a>
+    <a class="nav-tab active" href="analytics.html">Analytics</a>
+  </nav>
+</header>
+
+<main class="main-content">
+
+  <!-- Summary cards -->
+  <section class="stats-grid" style="margin-bottom:20px">
+    <div class="stat-card">
+      <div class="stat-label">Total Events Logged</div>
+      <div class="stat-value" id="total-events">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Peak People Count</div>
+      <div class="stat-value" id="peak-count">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Data Source</div>
+      <div class="stat-value" style="font-size:18px;margin-top:4px">crowd_data.csv</div>
+    </div>
+  </section>
+
+  <!-- Charts -->
+  <section class="analytics-grid">
+    <div class="chart-card">
+      <div class="chart-card-header">People Count Trend (Last 30 Events)</div>
+      <div class="chart-card-body">
+        <canvas id="trend-chart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-header">Crowd Level Distribution</div>
+      <div class="chart-card-body">
+        <canvas id="dist-chart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Threshold Configuration -->
+  <div class="threshold-form">
+    <h3>⚙ Crowd Threshold Configuration</h3>
+    <div class="threshold-row">
+      <div class="field-group">
+        <label>Low → Medium threshold (people)</label>
+        <input type="number" id="th-low" value="10" min="1" />
+      </div>
+      <div class="field-group">
+        <label>Medium → High threshold (people)</label>
+        <input type="number" id="th-medium" value="30" min="1" />
+      </div>
+      <div class="field-group">
+        <label>High → Overcrowding threshold (people)</label>
+        <input type="number" id="th-high" value="50" min="1" />
+      </div>
+    </div>
+    <button class="btn btn-solid" id="btn-save-thresholds" style="max-width:200px">Save Thresholds</button>
+  </div>
+
+  <!-- History Table -->
+  <div class="history-table-wrap">
+    <div class="zone-table-head">Event Log (Latest 50)</div>
+    <table class="zone-table">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Camera</th>
+          <th>Zone</th>
+          <th>Count</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="history-tbody">
+        <tr><td colspan="5" style="text-align:center;padding:24px;color:#999;font-size:12px">
+          Loading event history…
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Export -->
+  <div class="action-bar" style="margin-top:16px">
+    <div></div>
+    <button class="btn btn-solid" id="btn-export">⬇&nbsp; Export CSV</button>
+  </div>
+
+</main>
+
+<script src="js/analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crowd Density Monitor — Live</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo-badge">PR</div>
+    <div>
+      <div class="header-title">Crowd Density Monitor</div>
+      <div class="header-subtitle">Paul Rithish</div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <a class="nav-tab active" href="index.html">Live Monitor</a>
+    <a class="nav-tab" href="analytics.html">Analytics</a>
+  </nav>
+</header>
+
+<!-- ── Main ── -->
+<main class="main-content">
+
+  <!-- Stat Cards -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Active Cameras</div>
+      <div class="stat-value" id="stat-active-cameras">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Highest People Count</div>
+      <div class="stat-value" id="stat-highest-count">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Overall Crowd Level</div>
+      <div class="stat-value" id="stat-overall">LOADING…</div>
+    </div>
+  </section>
+
+  <!-- Camera Feeds -->
+  <section class="cameras-grid">
+
+    <!-- Camera 1 -->
+    <div class="camera-panel" id="panel-camera1">
+      <div class="camera-header">
+        <span class="camera-name">Camera 1</span>
+        <span class="live-badge"><span class="live-dot"></span>Live Stream</span>
+      </div>
+      <div class="video-wrapper" id="wrapper-camera1">
+        <img class="camera-feed" id="feed-camera1" alt="Camera 1 Feed" />
+      </div>
+      <div class="camera-footer">
+        <span class="footer-count" id="count-camera1">Count: —</span>
+        <span class="footer-status status-low" id="status-camera1">Status: —</span>
+      </div>
+    </div>
+
+  
+    <!-- Camera 2 -->
+    <div class="camera-panel" id="panel-camera2">
+      <div class="camera-header">
+        <span class="camera-name">Camera 2</span>
+        <span class="live-badge"><span class="live-dot"></span>Live Stream</span>
+      </div>
+      <div class="video-wrapper" id="wrapper-camera2">
+        <img class="camera-feed" id="feed-camera2" alt="Camera 2 Feed" />
+      </div>
+      <div class="camera-footer">
+        <span class="footer-count" id="count-camera2">Count: —</span>
+        <span class="footer-status status-low" id="status-camera2">Status: —</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Zone Detail Table -->
+  <div class="zone-table-wrap">
+    <div class="zone-table-head">Zone Breakdown</div>
+    <table class="zone-table">
+      <thead>
+        <tr>
+          <th>Camera</th>
+          <th>Zone</th>
+          <th>People Count</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="zones-camera1"></tbody>
+      <tbody id="zones-camera2"></tbody>
+    </table>
+  </div>
+
+  <!-- Alert Section -->
+  <div class="alert-section" id="alert-section">
+    <div>
+      <div class="alert-title">Security Alert</div>
+      <div class="alert-message" id="alert-message"></div>
+    </div>
+    <div class="alert-timestamp" id="update-timestamp">—</div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-bar">
+    <button class="btn btn-outline" id="btn-refresh">↺&nbsp; Refresh</button>
+    <button class="btn btn-solid" id="btn-export">⬇&nbsp; Export CSV</button>
+  </div>
+
+</main>
+
+<script src="js/live.js"></script>
+</body>
+</html>
